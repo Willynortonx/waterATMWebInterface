@@ -1,5 +1,7 @@
 const express=require("express");
 
+const PORT = process.env.PORT || 8080;
+
 const cors=require("cors");
 
 const path=require("path");
@@ -35,6 +37,6 @@ app.use(cors());
 
 
 app.listen(8080,()=>{
-    console.log("app Running");
+    console.log(`app Running on PORT ${PORT}`);
 });
 
