@@ -20,5 +20,8 @@
   },
   "devDependencies": {
     "firebase-tools": "^15.5.1"
-  }
+  },
+  "scripts": {
+  "start": "rev3.js"
+}
 }
