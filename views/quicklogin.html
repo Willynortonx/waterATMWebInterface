@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>myLogin</title>
+    </head>
+    <body>
+        <h3>LOGIN</h3>
+        <br>
+
+        <h4>Email</h4>
+        <input type="text" placeholder="Enter Email" id="Email">
+
+        <br>
+
+
+        <h4>Password</h4>
+        <input type="text" placeholder="Enter password" id="Password">
+
+        <br>
+        <button onclick="sendData()">Send</button>
+
+        <script>
+
+            async function sendData() {
+
+
+            const Email=document.getElementById("Email").value;
+
+            const Password=document.getElementById("Password").value;
+
+            const response=await fetch("http://localhost:8080/login",{
+                method:"POST",
+
+                headers:{"Content-Type":"application/json"},
+
+                body:JSON.stringify({
+                    Email,Password
+                    })
+
+                
+                });
+
+                const data=await response.json();
+
+                console.log(data);
+
+                if(data.success){
+                    window.location.href="http://localhost:8080/index";
+                    window.alert("Logged In");
+                }
+                
+                if(!data.success){
+                    window.alert("User not found");
+                }
+
+
+                
+            }
+
+            
+
+
+        </script>
+
+
+    </body>
+</html>

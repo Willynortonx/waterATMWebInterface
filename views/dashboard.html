@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            myapp
+        </title>
+        <style>
+            .body{
+                
+            }
+            .super-container{
+                display:flex;
+
+            }
+            .header{
+                display: flex;
+                justify-content: center;
+                position: relative;
+                
+            }
+
+            .picture{
+                height:500px;
+                width:95%;
+                border:solid 1px rgba(15, 92, 207, 0);
+                border-radius: 15px;
+
+            }
+
+            .hero-text{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            text-align: center;
+            color: white;
+
+            background-color: rgba(0,0,0,0.35);
+            padding: 20px 40px;
+            border-radius: 15px;
+
+            backdrop-filter: blur(5px);
+            }
+
+            .hero-text h1{
+            margin: 0;
+            font-size: 42px;
+            font-family: Arial, sans-serif;
+            }
+
+            .hero-text p{
+            margin-top: 10px;
+            font-size: 18px;
+            font-family: Arial, sans-serif;
+            }
+
+            .status-badge{
+            margin-top: 15px;
+            display: inline-block;
+
+            padding: 8px 15px;
+            border-radius: 20px;
+
+            background-color: rgba(0,128,0,0.8);
+            color: white;
+
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+            }
+
+            .sidebar{
+                position: fixed;
+                top: 0;
+                
+                background-color: rgba(17, 101, 156, 0.62);
+                height: 100vh;
+                width: 300px;
+
+                z-index: 1000;
+                right: -300px;
+
+             
+
+                transition: 0.4s;
+
+
+            }
+
+            .sidebar.active{
+                right:0;
+
+            }
+
+            .menuItem{
+                display: flex;
+                flex-direction: column;
+                padding-top: 100%;
+                        }
+
+            .item{
+
+                border-color: rgba(0, 0, 0, 0.99);
+                display: flex;
+                height: 50px;
+                align-items: center;
+                justify-content: center;
+                font-family: Arial, sans-serif;
+                font-weight: 700;
+                font-size: 20px;
+                font-style: bold;
+                color: rgb(211, 240, 255);
+
+            }
+            button{
+                position: fixed;
+                top: 0;
+                right: 2px;
+                z-index: 1001;
+                height: 50px;
+                width: 50px;
+                border-radius: 50%;
+            }
+
+            button:hover{
+                transform:scale(1.04);
+                transition: 0.4s;
+                background-color: rgba(0, 79, 116, 0.24);
+                cursor: pointer;
+            }
+
+            .item:hover{
+                cursor: pointer;
+                background-color: rgba(3, 64, 80, 0.35);
+                transform: scale(1.04);
+                transition: 0.4s;
+
+            }
+            
+            .container{
+
+                /*border: solid grey;*/
+                display: grid ;
+
+                width: 100%;
+                grid-template-columns: repeat(3, 1fr);
+                
+                margin-top:20px ;
+                gap: 10px;
+
+            }
+
+            .card{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+                padding: 20px;
+                margin:20px;
+
+                
+                border-radius: 30px;
+                height: 150px;
+                box-shadow: 2px 2px 10px grey;
+
+
+                
+            }
+
+            .card_title{
+                margin-top: 10px;
+                display: flex;
+                font-family :'Arial Narrow Bold', sans-serif;
+                justify-content: center;
+            }
+
+            .card:hover{
+                transform: scale(1.04);
+                transition: 0.4s ease;
+            }
+
+            .card_data{
+                margin-top: 30px;
+            }
+            .data{
+                
+            }
+
+
+
+            .graph{
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 50px;
+
+            }
+
+            .graph_header{
+                display: flex;
+                justify-content: center;
+            }
+
+            .graph_body{
+                margin-left: 20px;
+                border: 2px solid rgba(5, 234, 250, 0.18);
+                border-radius: 15px;
+                background-color:rgba(5, 234, 250, 0.07) ;
+            }
+
+
+        </style>
+    </head>
+    <body>
+        <button id="menuButton">☰</button>
+        <div class="sidebar" id="sideBar">
+            <div class="menuItem">
+               <div class="item">Profie</div>
+                <div class="item">Dashboard</div>
+                <div class="item">Settings</div>
+                <div class="item">Display setings </div>
+            </div>
+        </div>
+
+        <div class="superContainer">
+
+                <div class="header">
+                        <img class="picture" src="3d30becf599a5819deedb7b5e2b3777d.png">
+
+                        <div class="hero-text">
+                            <h1>WATER ATM DASHBOARD</h1>
+                            <p>Real-time monitoring and analytics</p>
+                                 <div class="status-badge">🟢 ONLINE</div>
+                         </div>
+                 </div>
+
+                <div class="container">
+                    
+                    <div class="card">
+                        <div class="card_title"><h3>TOTAL COLLECTED</h3></div>
+                            <div class="card_data"><span class="data" id ="money">--</span></div>
+                    </div>
+
+
+                    <div class="card">
+                         <div class="card_title"><h3>TOTAL SOLD LITRES</h3></div>
+                            <div class="card_data"><span class="data" id ="litres">---</span></div>
+                    </div>
+
+
+                    <div class="card">
+                         <div class="card_title"><h3>STATUS</h3></div>
+                            <div class="card_data"><span class="data" id ="status">---</span></div>
+                    </div>
+
+                </div>
+
+                <div class="graph">
+
+                       
+
+                    <div>
+                         <div class="graph_header"><h3>LITRES</h3></div>
+                        <canvas id="myChart"  class="graph_body"></canvas>
+                    </div>
+
+                    <div>
+                         <div class="graph_header"><h3>SALES</h3></div>
+                        <canvas id="myChart1"  class="graph_body"></canvas>
+                    </div>
+
+                </div>
+
+                
+        </div>
+
+        <script src="chart.js"></script>
+
+        <script>
+           //side bar logic
+           let menuButton=document.getElementById("menuButton");
+            let sideBar=document.getElementById("sideBar");
+
+            menuButton.addEventListener("hover",()=>{
+                sideBar.classList.toggle("active");
+            });
+
+            async function getdata() {
+                const response=await fetch("http://localhost:8080/webdata");
+                const data = await response.json();
+
+                document.getElementById("litres").innerText=data[0].avarageLitres;
+                document.getElementById("money").innerText=data[0].avarageMoney;
+                
+            }
+
+            
+            async function graph() {    
+                
+            const ctx=document.getElementById("myChart");
+
+            const chart= new Chart(ctx,{
+                type:"line",
+                data:{
+                    labels:["Mon","Tue","Wed","Thur","Fri"],
+                    datasets:[{
+                        label:"SALES",
+                        data:[]
+                    }]
+                },
+                option:{responsive:true}
+        
+                
+            })
+        }
+            async function graph1(){
+            const ctx1=document.getElementById("myChart1");
+
+            const chart1= new Chart(ctx1,{
+                type:"line",
+                data:{
+                    labels:["Mon","Tue","Wed","Thur","Fri"],
+                    datasets:[{
+                        label:"SALES",
+                        data:[]
+                    }]
+                },
+               option:{responsive:true}
+            })
+
+            chart.update();
+
+            }
+            setInterval(getdata,1000);
+            setInterval(graph1,1000);
+             setInterval(graph,1000)
+
+
+
+        </script>
+    </body>
+</html>

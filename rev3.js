@@ -1,0 +1,40 @@
+const express=require("express");
+
+const cors=require("cors");
+
+const path=require("path");
+
+const router=require("./routes/userRoutes3");
+
+const session=require("express-session");
+
+const app=express();
+
+
+app.use(express.json());
+
+app.use(session({
+    secret:"my-secret key",
+    resave:false,
+    saveUninitialized:false,
+    cookie:{
+        httpOnly:true,
+        secure:false,
+        sameSite:"lax"
+    }
+}));
+
+app.use("/",router);
+
+app.use(express.static(path.join(__dirname,"views")));
+
+app.use(cors());
+
+
+
+
+
+app.listen(8080,()=>{
+    console.log("app Running");
+});
+

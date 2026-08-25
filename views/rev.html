@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My web</title>
+        <style>
+            .card{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card">
+        <h1>LOGIN PAGE</h1>
+        <p>Email</p> 
+        <input type="email" id="Email">
+        
+        <p>Password</p>
+        <input type="password" id="Password"><p>
+        <button onclick="send()">
+            send
+        </button>
+        </p>
+        
+        <p id="message">Enter your credidentials</p>
+        </div>
+        
+        <script>
+            async function  send() {
+                const Email=document.getElementById("Email").value;
+                const Password=document.getElementById("Password").value;
+                try{
+                const response=await fetch("http://localhost:8080/login",{
+                    method:"POST",
+
+                    headers:{"Content-Type":"application/json"},
+
+                    body:JSON.stringify({
+                        Email,Password
+                    })
+
+
+            })
+
+                const data=await response.json();
+                console.log(data);
+
+                if(data.success){
+                    document.getElementById("message").innerHTML="LogIn Successfull"
+
+                    window.location.href="http://localhost:8080/dashboard";
+
+                }else{
+                    document.getElementById("message").innerHTML=data.message;
+                }
+        }catch(error){
+
+            document.getElementById("message").innerHTML="Error server connection down";
+
+            
+        }
+               
+
+
+            }
+        </script>
+    </body>
+</html>
