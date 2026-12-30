@@ -41,6 +41,8 @@ exports.Login=async(req,res)=>{
 
         const match=bcrypt.compare(password,user.password);
 
+        console.log("debugging point: ", user.password);
+        
         if(!match){
             return res.json({
                 success:false,
