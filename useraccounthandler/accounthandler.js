@@ -7,15 +7,15 @@ exports.createAccount=async(req,res)=>{
  try{
         console.log(req.body);
 
-    const {Name,Email,Password}=req.body;
+    const {name,email,password}=req.body;
 
     console.log("checkpoint 1")
-    
-    const password=await bcrypt.hash(Password,10);
+
+    const hashedPassword=await bcrypt.hash(Password,12);
 
     const sql=`INSERT  INTO users(name,email,password) VALUES($1,$2,$3)`
 
-    await db.query(sql,[Name,Email,password]);
+    await db.query(sql,[name,email,hashedPassword]);
 
     return res.json({
         success:true,
