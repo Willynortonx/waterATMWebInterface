@@ -37,7 +37,9 @@ exports.Login=async(req,res)=>{
     try{
         const sql=`SELECT * FROM users WHERE Email=$1`;
 
-        const user=await db.query(sql,[email]);
+        const result=await db.query(sql,[email]);
+
+        const user=result.rows[0];
 
         const match=bcrypt.compare(password,user.password);
 
