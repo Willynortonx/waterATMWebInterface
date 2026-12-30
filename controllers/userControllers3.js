@@ -55,6 +55,9 @@ exports.Login=(req,res)=>{
 
     
 }
+
+
+
 /*userprofile
 exports.profile=(req,res)=>{
     if(!req.session.userId){
@@ -71,8 +74,8 @@ exports.profile=(req,res)=>{
 
 //function to get the loginpage
 
-exports.getLoginpage=(req,res)=>{
-    res.sendFile(path.join(__dirname,"..","views","loginpage.html"));
+exports.signInpage=(req,res)=>{
+    res.sendFile(path.join(__dirname,"..","views","signIn.html"));
 
 }
 
@@ -83,3 +86,5 @@ exports.getDashboard=(req,res)=>{
     res.sendFile(path.join(__dirname,"..","views","dashboard.html"));
 
 }
+
+//function to sighn

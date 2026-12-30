@@ -2,14 +2,20 @@ const express=require("express");
 
 const userController3=require("../controllers/userControllers3");
 
+const useraccounthandler=require("../useraccounthandler/accounthandler")
+
 const router=express.Router();
 
 
 //logindata route(post data)
 router.post("/login",userController3.Login);
 
-//loginpage route(dashboard)
-router.get("/login",userController3.getLoginpage);
+//signInpage get route
+router.get("/signIn",userController3.signInpage);
+
+
+//signInpage post route
+router.get("/signIn",useraccounthandler.createAccount);
 
 //get dashboard(get)
 router.get("/dashboard",userController3.getDashboard);
