@@ -15,7 +15,7 @@ router.get("/signIn",userController3.signInpage);
 
 
 //signInpage post route
-router.get("/signIn",useraccounthandler.createAccount);
+router.post("/signIn",useraccounthandler.createAccount);
 
 //get dashboard(get)
 router.get("/dashboard",userController3.getDashboard);
