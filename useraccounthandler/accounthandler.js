@@ -30,30 +30,30 @@ exports.createAccount=async(req,res)=>{
 
 //Login function
 
-exports.Login=(req,res)=>{
+exports.Login=async(req,res)=>{
     console.log("BODY RECEIVED:", req.body);
+    const {email,password}=req.body;
 
-    const {Email,Password}=req.body;
+    try{
+        const sql=`SELECT * FROM users WHERE Email=$1`;
 
-    const sql="SELECT * FROM users WHERE Email=$1 AND Password=$2";
+        const user=await db.query(sql,[email,password]);
 
-    db.query(sql,[Email,Password],(err,result)=>{
-        if(err){
-            
-            console.log("Myql failed: ",err);
+        const match=bcrypt.compare(password,user.password);
+
+        if(!match){
             return res.json({
                 success:false,
-                message:"Internal server error"
-            });
-        }
-        if(result.length===0){
-            return res.json({
-                success:false,
-                message:"Invalid credidentials"
+                message:"Invalid email or password"
             })
         }
 
-        // const user=result[0];
+        return res.json({
+            success:true,
+            message:"Welcome user"
+        })
+
+         // const user=result[0];
 
         // //create a session
         // req.session.Email=user.Email;
@@ -64,8 +64,13 @@ exports.Login=(req,res)=>{
         //     success:true,
         //     message:"Log in successful"
         // })
+
+
+    }catch(err){
+        console.log("error occured: ",err);
+    }
     
-    })
+    
 
     
 }
