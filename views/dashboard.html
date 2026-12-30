@@ -504,9 +504,19 @@ button:hover {
                 },
 
                 scales: {
+                    x:{
+                        grid:{
+                        display:false
+                        }                       
+                    },
 
                     y: {
                         beginAtZero: true,
+
+                        grid:{
+                            display:false
+                        },
+
                         title: {
                             display: true,
                             text: "Litres (L)"
@@ -569,15 +579,28 @@ button:hover {
                 plugins: {
 
                     legend: {
-                        display: true
+                        display:false
                     }
 
                 },
 
                 scales: {
 
+                    x:{
+                        grid:{
+                            display:false
+                        }                        
+                    },
+
                     y: {
+
+
                         beginAtZero: true,
+
+                        grid:{
+                            display:false
+                        },
+
                         title: {
                             display: true,
                             text: "Revenue (TZS)"
