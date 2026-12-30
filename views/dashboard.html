@@ -7,219 +7,174 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+/* GENERAL */
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f9fc;
-        }
+body {
+    margin: 0;
+    overflow-x: hidden;
+}
 
-        .superContainer {
-            width: 100%;
-            padding-bottom: 30px;
-        }
+/* DESKTOP DEFAULT */
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 95%;
+    margin: 20px auto;
+    gap: 20px;
+}
 
-        /* HERO */
-        .header {
-            display: flex;
-            justify-content: center;
-            position: relative;
-            padding: 15px;
-        }
+.graph {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    width: 95%;
+    margin: 35px auto;
+}
 
-        .picture {
-            height: 400px;
-            width: 95%;
-            object-fit: cover;
-            border-radius: 15px;
-        }
+.card {
+    min-width: 0;
+}
 
-        .hero-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            color: white;
-            background-color: rgba(0,0,0,0.45);
-            padding: 20px 40px;
-            border-radius: 15px;
-            backdrop-filter: blur(5px);
-            width: max-content;
-            max-width: 90%;
-        }
+.graph > div {
+    min-width: 0;
+}
 
-        .hero-text h1 {
-            margin: 0;
-            font-size: 36px;
-        }
+.graph_body {
+    width: 100% !important;
+    height: 300px !important;
+}
 
-        .hero-text p {
-            margin-top: 10px;
-            font-size: 18px;
-        }
+/* LARGE TABLETS */
+@media screen and (max-width: 1024px) {
 
-        .status-badge {
-            margin-top: 15px;
-            display: inline-block;
-            padding: 8px 15px;
-            border-radius: 20px;
-            background-color: rgba(0,128,0,0.8);
-            color: white;
-            font-weight: bold;
-        }
+    .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
-        /* SIDEBAR */
-        .sidebar {
-            position: fixed;
-            top: 0;
-            right: -300px;
-            background-color: rgba(17,101,156,0.95);
-            height: 100vh;
-            width: 300px;
-            z-index: 1000;
-            transition: 0.4s;
-        }
+    .graph {
+        gap: 15px;
+    }
 
-        .sidebar.active {
-            right: 0;
-        }
+    .picture {
+        height: 350px;
+    }
 
-        .menuItem {
-            display: flex;
-            flex-direction: column;
-            padding-top: 100px;
-        }
+}
 
-        .item {
-            display: flex;
-            height: 55px;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 20px;
-            color: rgb(211,240,255);
-            cursor: pointer;
-            transition: 0.3s;
-        }
+/* SMALL TABLETS */
+@media screen and (max-width: 768px) {
 
-        .item:hover {
-            background-color: rgba(3,64,80,0.5);
-        }
+    .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
 
-        #menuButton {
-            position: fixed;
-            top: 10px;
-            right: 10px;
-            z-index: 1001;
-            height: 50px;
-            width: 50px;
-            border-radius: 50%;
-            border: none;
-            font-size: 22px;
-            cursor: pointer;
-            background: white;
-        }
+    .card {
+        margin: 5px;
+        padding: 15px;
+    }
 
-        #menuButton:hover {
-            background-color: #d8edfa;
-        }
+    .card_title h3 {
+        font-size: 15px;
+    }
 
-        /* DASHBOARD CARDS */
-        .container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            width: 95%;
-            margin: 20px auto;
-            gap: 20px;
-        }
+    .card_data {
+        font-size: 22px;
+    }
 
-        .card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            border-radius: 20px;
-            min-height: 170px;
-            background: white;
-            box-shadow: 2px 2px 10px grey;
-            transition: 0.3s;
-        }
+    .graph {
+        grid-template-columns: 1fr;
+    }
 
-        .card:hover {
-            transform: translateY(-5px);
-        }
+    .picture {
+        height: 300px;
+    }
 
-        .card_title {
-            text-align: center;
-        }
+    .hero-text h1 {
+        font-size: 27px;
+    }
 
-        .card_title h3 {
-            font-size: 17px;
-            color: #456;
-        }
+}
 
-        .card_data {
-            margin-top: 15px;
-            font-size: 27px;
-            font-weight: bold;
-            color: #11659c;
-        }
+/* MOBILE PHONES */
+@media screen and (max-width: 480px) {
 
-        /* GRAPHS */
-        .graph {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 25px;
-            width: 95%;
-            margin: 35px auto;
-        }
+    .header {
+        padding: 8px;
+    }
 
-        .graph > div {
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 2px 2px 10px rgba(0,0,0,0.08);
-            min-width: 0;
-        }
+    .picture {
+        width: 100%;
+        height: 230px;
+    }
 
-        .graph_header {
-            text-align: center;
-            color: #24516d;
-        }
+    .hero-text {
+        padding: 15px;
+        width: 85%;
+    }
 
-        .graph_body {
-            width: 100% !important;
-            height: 300px !important;
-        }
+    .hero-text h1 {
+        font-size: 20px;
+    }
 
-        /* RESPONSIVE */
-        @media(max-width: 750px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
+    .hero-text p {
+        font-size: 13px;
+    }
 
-            .graph {
-                grid-template-columns: 1fr;
-            }
+    .container {
+        grid-template-columns: 1fr;
+        width: 92%;
+        gap: 10px;
+    }
 
-            .picture {
-                height: 300px;
-            }
+    .card {
+        min-height: 120px;
+    }
 
-            .hero-text h1 {
-                font-size: 23px;
-            }
+    .graph {
+        grid-template-columns: 1fr;
+        width: 92%;
+        gap: 20px;
+    }
 
-            .hero-text p {
-                font-size: 14px;
-            }
-        }
+    .graph > div {
+        padding: 12px;
+    }
 
+    .graph_body {
+        height: 230px !important;
+    }
+
+    .sidebar {
+        width: 260px;
+        right: -260px;
+    }
+
+}
+
+/* VERY SMALL PHONES */
+@media screen and (max-width: 320px) {
+
+    .hero-text h1 {
+        font-size: 16px;
+    }
+
+    .hero-text p {
+        font-size: 11px;
+    }
+
+    .card_title h3 {
+        font-size: 13px;
+    }
+
+    .card_data {
+        font-size: 19px;
+    }
+
+}
     </style>
 </head>
 
