@@ -115,7 +115,7 @@
                 >
             </div>
 
-            <button type="submit" onclick="send()">Sign Up</button>
+            <button onclick="send()">Sign Up</button>
 
         
     </div>
@@ -136,13 +136,17 @@
 
                 headers:{"Content-Type":"application/json"},
 
-                body:JSON.stringify({name:Name,email:Email,password:Password})
+                body:JSON.stringify({
+                    name:Name,
+                    email:Email,
+                    password:Password
+                })
 
             })
             
             const data=response.json()
-            console.log(data);
             
+
             if(data.success){
                 window.location.href="http://localhost:8080/wait.html";
             }
