@@ -7,8 +7,13 @@ const useraccounthandler=require("../useraccounthandler/accounthandler")
 const router=express.Router();
 
 
+router.post("/login",useraccounthandler.Login);
+router.get("/login",userController3.loginPage);
+
+
 //logindata route(post data)
-router.post("/login",userController3.Login);
+router.get("/dashboard",userController3.getDashboard);
+
 
 //signInpage get route
 router.get("/signIn",userController3.signInpage);

@@ -12,49 +12,6 @@ const session=require("express-session");
 
 //***************************Functions********************************//
 
-//Login function
-
-exports.Login=(req,res)=>{
-    console.log("BODY RECEIVED:", req.body);
-
-    const {Email,Password}=req.body;
-
-    const sql="SELECT * FROM users WHERE Email=? AND Password=?";
-
-    db.query(sql,[Email,Password],(err,result)=>{
-        if(err){
-            
-            console.log("Myql failed: ",err);
-            return res.json({
-                success:false,
-                message:"Internal server error"
-            });
-        }
-        if(result.length===0){
-            return res.json({
-                success:false,
-                message:"Invalid credidentials"
-            })
-        }
-
-        const user=result[0];
-
-        //create a session
-        req.session.Email=user.Email;
-
-        console.log(req.session)
-
-        return res.json({
-            success:true,
-            message:"Log in successful"
-        })
-
-
-       
-    })
-
-    
-}
 
 
 
@@ -73,7 +30,12 @@ exports.profile=(req,res)=>{
 }*/
 
 //function to get the loginpage
+exports.loginPage=(req,res)=>{
+    res.sendFile(path.join(__dirname,"..","views","login.html"));
 
+}
+
+//function to get the signinpage
 exports.signInpage=(req,res)=>{
     res.sendFile(path.join(__dirname,"..","views","signIn.html"));
 
