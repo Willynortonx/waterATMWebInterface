@@ -29,18 +29,19 @@ app.use(session({
         sameSite:"lax"
     }
 }));
+app.use(cors());
 
 app.use("/",router);
 
 app.use(express.static(path.join(__dirname,"views")));
 
-app.use(cors());
+
 
 
 db.connect();
 
 
-app.listen(8080,()=>{
+app.listen(PORT,()=>{
     console.log(`app Running on PORT ${PORT}`);
 });
 
