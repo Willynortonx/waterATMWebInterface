@@ -41,7 +41,7 @@ app.use(express.static(path.join(__dirname,"views")));
 db.connect();
 
 
-app.listen(PORT,()=>{
+app.listen(/*port channged from 8080*/PORT,()=>{
     console.log(`app Running on PORT ${PORT}`);
 });
 

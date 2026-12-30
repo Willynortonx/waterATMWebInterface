@@ -18,7 +18,7 @@ exports.createAccount=async(req,res)=>{
     console.log("checkpoint 1")
     const password=await bcrypt.hash(Password,10);
 
-    const sql=`INSERT  INTO users(name,email,password) VALUES($1,$2,$#)`
+    const sql=`INSERT  INTO users(name,email,password) VALUES($1,$2,$3)`
 
     await db.query(sql,[Name,Email,password]);
 
