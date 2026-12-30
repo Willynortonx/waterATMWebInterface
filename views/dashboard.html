@@ -408,230 +408,301 @@ button:hover {
 
 <script>
 
-    // SIDEBAR LOGIC
+// SIDEBAR LOGIC
 
-    let menuButton = document.getElementById("menuButton");
-    let sideBar = document.getElementById("sideBar");
+let menuButton = document.getElementById("menuButton");
+let sideBar = document.getElementById("sideBar");
 
-    menuButton.addEventListener("click", () => {
-        sideBar.classList.toggle("active");
-    });
+menuButton.addEventListener("click", () => {
+    sideBar.classList.toggle("active");
+});
 
 
-    // GET SERVER DATA
+// GET SERVER DATA
 
-    async function getdata() {
+async function getdata() {
 
-        try {
+    try {
 
-            const response = await fetch("http://localhost:8080/webdata");
+        const response = await fetch("http://localhost:8080/webdata");
 
-            if (!response.ok) {
-                throw new Error("Server response error");
-            }
-
-            const data = await response.json();
-
-            document.getElementById("litres").innerText =
-                data[0].avarageLitres;
-
-            document.getElementById("money").innerText =
-                data[0].avarageMoney;
-
-            document.getElementById("status").innerText = "ONLINE";
-
+        if (!response.ok) {
+            throw new Error("Server response error");
         }
 
-        catch(error) {
+        const data = await response.json();
 
-            console.error("Dashboard error:", error);
+        document.getElementById("litres").innerText =
+            data[0].avarageLitres;
 
-            document.getElementById("status").innerText = "OFFLINE";
+        document.getElementById("money").innerText =
+            data[0].avarageMoney;
 
-        }
+        document.getElementById("status").innerText = "ONLINE";
 
     }
 
+    catch(error) {
 
-    // CHART 1: LITRES
+        console.error("Dashboard error:", error);
 
-    async function graph() {
+        document.getElementById("status").innerText = "OFFLINE";
 
-        const ctx = document.getElementById("myChart");
+    }
 
-        const chart = new Chart(ctx, {
+}
 
-            type: "line",
 
-            data: {
+// CHART 1: LITRES
 
-                labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+async function graph() {
 
-                datasets: [{
+    const ctx = document.getElementById("myChart");
 
-                    label: "Litres sold",
+    const chart = new Chart(ctx, {
 
-                    data: [120, 180, 150, 240, 200],
+        type: "line",
 
-                    borderColor: "#0879c9",
+        data: {
 
-                    backgroundColor: "rgba(8,121,201,0.15)",
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
 
-                    fill: true,
+            datasets: [{
 
-                    tension: 0.4,
+                label: "Litres sold",
 
-                    pointRadius: 4,
+                data: [120, 180, 150, 240, 200],
 
-                    pointBackgroundColor: "#0879c9"
+                borderColor: "#0879c9",
 
-                }]
+                // BLUE GRADIENT
+                backgroundColor: (context) => {
+
+                    const chart = context.chart;
+                    const {ctx, chartArea} = chart;
+
+                    if (!chartArea) return;
+
+                    const gradient = ctx.createLinearGradient(
+                        0,
+                        chartArea.top,
+                        0,
+                        chartArea.bottom
+                    );
+
+                    gradient.addColorStop(
+                        0,
+                        "rgba(8,121,201,0.45)"
+                    );
+
+                    gradient.addColorStop(
+                        1,
+                        "rgba(8,121,201,0.01)"
+                    );
+
+                    return gradient;
+                },
+
+                fill: true,
+                tension: 0.4,
+                pointRadius: 4,
+                pointBackgroundColor: "#0879c9"
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            elements: {
+                line: {
+                    borderWidth: 3
+                },
+
+                point: {
+                    hoverRadius: 7,
+                    borderWidth: 2
+                }
+            },
+
+            plugins: {
+
+                legend: {
+                    display: false
+                }
 
             },
 
-            options: {
+            scales: {
 
-                responsive: true,
-
-                maintainAspectRatio: false,
-
-                plugins: {
-
-                    legend: {
+                x: {
+                    grid: {
                         display: false
                     }
-
                 },
 
-                scales: {
-                    x:{
-                        grid:{
-                        display:false
-                        }                       
+                y: {
+
+                    beginAtZero: true,
+
+                    grid: {
+                        display: false
                     },
 
-                    y: {
-                        beginAtZero: true,
-
-                        grid:{
-                            display:false
-                        },
-
-                        title: {
-                            display: true,
-                            text: "Litres (L)"
-                        }
+                    title: {
+                        display: true,
+                        text: "Litres (L)"
                     }
 
                 }
 
             }
 
-        });
+        }
 
-        return chart;
+    });
 
-    }
+    return chart;
+
+}
 
 
-    // CHART 2: SALES
+// CHART 2: SALES
 
-    async function graph1() {
+async function graph1() {
 
-        const ctx1 = document.getElementById("myChart1");
+    const ctx1 = document.getElementById("myChart1");
 
-        const chart1 = new Chart(ctx1, {
+    const chart1 = new Chart(ctx1, {
 
-            type: "line",
+        type: "line",
 
-            data: {
+        data: {
 
-                labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
 
-                datasets: [{
+            datasets: [{
 
-                    label: "Sales revenue",
+                label: "Sales revenue",
 
-                    data: [5000, 8000, 6500, 12000, 10000],
+                data: [5000, 8000, 6500, 12000, 10000],
 
-                    borderColor: "#12a36d",
+                borderColor: "#12a36d",
 
-                    backgroundColor: "rgba(18,163,109,0.15)",
+                // GREEN GRADIENT
+                backgroundColor: (context) => {
 
-                    fill: true,
+                    const chart = context.chart;
+                    const {ctx, chartArea} = chart;
 
-                    tension: 0.4,
+                    if (!chartArea) return;
 
-                    pointRadius: 4,
+                    const gradient = ctx.createLinearGradient(
+                        0,
+                        chartArea.top,
+                        0,
+                        chartArea.bottom
+                    );
 
-                    pointBackgroundColor: "#12a36d"
+                    gradient.addColorStop(
+                        0,
+                        "rgba(18,163,109,0.45)"
+                    );
 
-                }]
+                    gradient.addColorStop(
+                        1,
+                        "rgba(18,163,109,0.01)"
+                    );
+
+                    return gradient;
+                },
+
+                fill: true,
+                tension: 0.4,
+                pointRadius: 4,
+                pointBackgroundColor: "#12a36d"
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            elements: {
+                line: {
+                    borderWidth: 3
+                },
+
+                point: {
+                    hoverRadius: 7,
+                    borderWidth: 2
+                }
+            },
+
+            plugins: {
+
+                legend: {
+                    display: false
+                }
 
             },
 
-            options: {
+            scales: {
 
-                responsive: true,
-
-                maintainAspectRatio: false,
-
-                plugins: {
-
-                    legend: {
-                        display:false
+                x: {
+                    grid: {
+                        display: false
                     }
-
                 },
 
-                scales: {
+                y: {
 
-                    x:{
-                        grid:{
-                            display:false
-                        }                        
+                    beginAtZero: true,
+
+                    grid: {
+                        display: false
                     },
 
-                    y: {
-
-
-                        beginAtZero: true,
-
-                        grid:{
-                            display:false
-                        },
-
-                        title: {
-                            display: true,
-                            text: "Revenue (TZS)"
-                        }
+                    title: {
+                        display: true,
+                        text: "Revenue (TZS)"
                     }
 
                 }
 
             }
 
-        });
+        }
 
-        return chart1;
+    });
 
-    }
+    return chart1;
+
+}
 
 
-    // INITIALIZE EVERYTHING ONCE
+// INITIALIZE EVERYTHING ONCE
 
-    async function startDashboard() {
+async function startDashboard() {
 
-        const chart = await graph();
-        const chart1 = await graph1();
+    const chart = await graph();
+    const chart1 = await graph1();
 
-        await getdata();
+    await getdata();
 
-        setInterval(getdata, 5000);
+    setInterval(getdata, 5000);
 
-    }
+}
 
-    startDashboard();
+startDashboard();
 
 </script>
 
