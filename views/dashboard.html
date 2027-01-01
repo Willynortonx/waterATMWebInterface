@@ -425,10 +425,8 @@ async function getdata() {
     try {
 
         const response = await fetch("/webdata");
-
-        if (!response.ok) {
-            throw new Error("Server response error");
-        }
+        
+        console.log(response.status);
 
         const result = await response.json();
 
