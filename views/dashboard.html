@@ -425,16 +425,16 @@ async function getdata() {
     try {
 
         const response = await fetch("/webdata");
-        
+
         console.log(response.status);
 
         const result = await response.json();
 
         document.getElementById("litres").innerText =
-            result.data.totalLitres;
+            result.totalLitres;
 
         document.getElementById("money").innerText =
-            result.data.totalMoney;
+            result.totalMoney;
 
         document.getElementById("status").innerText = "ONLINE";
 
