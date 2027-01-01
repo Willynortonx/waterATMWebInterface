@@ -430,13 +430,13 @@ async function getdata() {
             throw new Error("Server response error");
         }
 
-        const data = await response.json();
+        const result = await response.json();
 
         document.getElementById("litres").innerText =
-            data.totalLitres;
+            result.data.totalLitres;
 
         document.getElementById("money").innerText =
-            data.totalMoney;
+            result.data.totalMoney;
 
         document.getElementById("status").innerText = "ONLINE";
 
