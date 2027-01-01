@@ -453,10 +453,10 @@ async function getdata() {
         console.log(result);
 
         document.getElementById("litres").innerText =
-            result.data.totallitres;
+            Number(result.data.totallitres).toLocaleString();
 
         document.getElementById("money").innerText =
-            result.data.totalmoney;
+            Number(result.data.totalmoney).toLocaleString();
 
         document.getElementById("status").innerText = "ONLINE";
 
