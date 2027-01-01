@@ -424,7 +424,7 @@ async function getdata() {
 
     try {
 
-        const response = await fetch("http://localhost:8080/webdata");
+        const response = await fetch("/webdata");
 
         if (!response.ok) {
             throw new Error("Server response error");
@@ -433,10 +433,10 @@ async function getdata() {
         const data = await response.json();
 
         document.getElementById("litres").innerText =
-            data[0].avarageLitres;
+            data.totalLitres;
 
         document.getElementById("money").innerText =
-            data[0].avarageMoney;
+            data.totalMoney;
 
         document.getElementById("status").innerText = "ONLINE";
 

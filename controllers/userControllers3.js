@@ -49,4 +49,33 @@ exports.getDashboard=(req,res)=>{
 
 }
 
-//function to sighn
+//function to get the swebdata
+exports.sendData=async(req,res)=>{
+   try{
+
+    const sql=`WITH data AS(
+        SELECT 
+
+        COALESCE (SUM(money),0)  AS totalMoney,
+        COALESCE(SUM(litre),0) AS atotalLitres
+
+        FROM transactions
+
+   )
+        SELECT * FROM data`
+    
+        const result=await db.query(sql);
+
+        const data=result.row[0];
+
+        if(data){
+            return res.json({
+                success:true,
+                data:data
+            })
+        }
+   }catch(err){
+    console.log(err);
+   }
+
+}

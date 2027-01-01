@@ -8,6 +8,7 @@ const router=express.Router();
 
 
 router.post("/login",useraccounthandler.Login);
+
 router.get("/login",userController3.loginPage);
 
 
@@ -24,6 +25,9 @@ router.post("/signIn",useraccounthandler.createAccount);
 
 //get dashboard(get)
 router.get("/dashboard",userController3.getDashboard);
+
+//get webdata for the dashboard
+router.get("/webdata",userController3.sendData);
 
 module.exports=router;
 
