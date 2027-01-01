@@ -430,6 +430,8 @@ async function getdata() {
 
         const result = await response.json();
 
+        console.log(result);
+
         document.getElementById("litres").innerText =
             result.totalLitres;
 
