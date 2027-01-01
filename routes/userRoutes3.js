@@ -29,5 +29,8 @@ router.get("/dashboard",userController3.getDashboard);
 //get webdata for the dashboard
 router.get("/webdata",userController3.sendData);
 
+//EspData
+router.post("/espData",userController3.sendEspData);
+
 module.exports=router;
 

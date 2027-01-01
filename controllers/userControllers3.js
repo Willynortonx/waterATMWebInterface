@@ -48,6 +48,12 @@ exports.getDashboard=(req,res)=>{
     res.sendFile(path.join(__dirname,"..","views","dashboard.html"));
 
 }
+exports.sendEspData=async(req,res)=>{
+    const esp32Data=req.body.data;
+
+    console.log(esp32Data);
+    
+}
 
 //function to get the swebdata
 exports.sendData=async(req,res)=>{
