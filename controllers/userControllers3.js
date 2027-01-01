@@ -57,7 +57,7 @@ exports.sendData=async(req,res)=>{
         SELECT 
 
         COALESCE (SUM(money),0)  AS totalMoney,
-        COALESCE(SUM(litre),0) AS atotalLitres
+        COALESCE(SUM(litre),0) AS totalLitres
 
         FROM transactions
 

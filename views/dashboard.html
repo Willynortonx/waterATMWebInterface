@@ -433,10 +433,10 @@ async function getdata() {
         console.log(result);
 
         document.getElementById("litres").innerText =
-            result.totalLitres;
+            result.data.totallitres;
 
         document.getElementById("money").innerText =
-            result.totalMoney;
+            result.data.totalmoney;
 
         document.getElementById("status").innerText = "ONLINE";
 
