@@ -49,7 +49,7 @@ exports.getDashboard=(req,res)=>{
 
 }
 exports.sendEspData=async(req,res)=>{
-    const esp32Data=req.body.data;
+    const esp32Data=req.body;
 
     console.log(esp32Data);
     
