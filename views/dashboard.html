@@ -146,7 +146,7 @@ button:hover {
     align-items: center;
     padding: 20px;
     margin: 20px;
-    border-radius: 30px;
+    border-radius: 50px;
     min-height: 150px;
     box-shadow: 2px 2px 10px grey;
     background: white;
@@ -191,12 +191,13 @@ button:hover {
 
 .graph_body {
     display: block;
+    padding: 20px;
     width: 100% !important;
     height: 300px !important;
     margin-left: 0;
     border: 2px solid rgba(5, 234, 250, 0.18);
     border-radius: 15px;
-    background-color: rgba(5, 234, 250, 0.07);
+    background-color: rgba(234, 250, 252, 0.56);
 }
 
 /* TABLETS */
@@ -280,6 +281,10 @@ button:hover {
         min-height: 120px;
     }
 
+    .moneyformat{
+     
+ 
+    }
     .graph {
         width: 92%;
         grid-template-columns: 1fr;
@@ -287,6 +292,7 @@ button:hover {
     }
 
     .graph_body {
+        
         height: 230px !important;
     }
 
@@ -315,6 +321,11 @@ button:hover {
         font-size: 19px;
     }
 }
+
+    #tzs{
+        text-align:left;
+        color: rgba(7, 89, 95, 0.84);
+    }
 
     </style>
 </head>
@@ -352,13 +363,20 @@ button:hover {
         <div class="container">
 
             <div class="card">
+
+
                 <div class="card_title">
                     <h3>TOTAL COLLECTED</h3>
                 </div>
 
                 <div class="card_data">
-                    <span class="data" id="money">--</span>
+
+                   <span class="data" id="money">---</span>
+                   
                 </div>
+
+                 <div class="moneyformat"><p id="tzs">TZS<p></div>
+
             </div>
 
             <div class="card">
@@ -369,6 +387,8 @@ button:hover {
                 <div class="card_data">
                     <span class="data" id="litres">---</span>
                 </div>
+
+                <div class="moneyformat"><p id="tzs">TZS<p></div>
             </div>
 
             <div class="card">
