@@ -66,8 +66,8 @@ exports.sendData=async(req,res)=>{
     
         const result=await db.query(sql);
 
-        const data=result.row[0];
-        
+        const data=result.rows[0];
+
         console.log("checkpoint1",data)
 
         if(data){
